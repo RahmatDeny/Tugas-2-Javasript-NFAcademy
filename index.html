@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Pegawai</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f4f4f4 0%, #ffffff 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #2196F3, #21CBF3);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .info-section {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.8);
+        }
+        
+        .employee-info {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .employee-info h2 {
+            margin-top: 0;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .info-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+        
+        thead {
+            background: linear-gradient(45deg, #FF6B6B, #FF8E8E);
+            color: white;
+        }
+        
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+        
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+        
+        tbody tr:hover {
+            background: linear-gradient(90deg, rgba(33, 150, 243, 0.1), rgba(33, 203, 243, 0.1));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .status-married {
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .position-manager {
+            background: linear-gradient(45deg, #FF9800, #FFC107);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .salary {
+            font-weight: 600;
+            color: #2196F3;
+            font-size: 1.1rem;
+        }
+        
+        .add-employee-section {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .add-employee-form {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .add-employee-form h3 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .btn-add {
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+            min-width: 150px;
+        }
+        
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        .employee-row {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .employee-row:hover {
+            background: linear-gradient(90deg, rgba(33, 150, 243, 0.1), rgba(33, 203, 243, 0.1));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .employee-row.selected {
+            background: linear-gradient(90deg, rgba(255, 193, 7, 0.2), rgba(255, 235, 59, 0.2));
+            border-left: 4px solid #FFC107;
+        }
+        
+        .click-hint {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            padding: 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.05);
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            table {
+                font-size: 0.85rem;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 SISTEM DATA PEGAWAI</h1>
+        </div>
+        
+        <div class="info-section">
+            <div class="employee-info" id="employeeInfo">
+                <h2>👤 Informasi Pegawai Terpilih</h2>
+                <div class="info-grid" id="selectedEmployeeInfo">
+                    <div class="info-item">
+                        <strong>Nama:</strong> <span id="selectedNama">Pilih pegawai dari tabel</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Umur:</strong> <span id="selectedUmur">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Jabatan:</strong> <span id="selectedJabatan">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Status:</strong> <span id="selectedStatus">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Total Gaji:</strong> <span id="selectedTotalGaji">-</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table id="employeeTable">
+                    <thead>
+                        <tr>
+                            <th>Nama Pegawai</th>
+                            <th>Umur</th>
+                            <th>Jabatan</th>
+                            <th>Status</th>
+                            <th>Gaji Pokok</th>
+                            <th>Tunjangan Jabatan</th>
+                            <th>BPJS</th>
+                            <th>Tunjangan Keluarga</th>
+                            <th>Total Gaji</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeTableBody">
+                        <!-- Data akan diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+                <p class="click-hint">💡 Klik pada baris pegawai untuk melihat detail informasi di atas</p>
+            </div>
+        </div>
+        
+        <div class="add-employee-section">
+            <div class="add-employee-form">
+                <h3>➕ Tambah Pegawai Baru</h3>
+                <form id="addEmployeeForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nama">Nama Pegawai</label>
+                            <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div class="form-group">
+                            <label for="umur">Umur</label>
+                            <input type="number" id="umur" name="umur" required min="18" max="65" placeholder="Masukkan umur">
+                        </div>
+                        <div class="form-group">
+                            <label for="jabatan">Jabatan</label>
+                            <select id="jabatan" name="jabatan" required>
+                                <option value="">Pilih Jabatan</option>
+                                <option value="Manager">Manager</option>
+                                <option value="Asisten Manager">Asisten Manager</option>
+                                <option value="Staff">Staff</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status Pernikahan</label>
+                            <select id="status" name="status" required>
+                                <option value="">Pilih Status</option>
+                                <option value="Menikah">Menikah</option>
+                                <option value="Belum Menikah">Belum Menikah</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-add">Tambah Pegawai</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2025 Sistem Manajemen Pegawai | Rahmat Deny Saputra</p>
+        </div>
+    </div>
+
+    <script>
+        // Data pegawai
+        let employeeData = [
+            {
+                id: 1,
+                nama: "Dodi Prayodi",
+                umur: 25,
+                jabatan: "Manager",
+                status: "Menikah"
+            }
+        ];
+
+        let selectedEmployeeId = null;
+
+        // Fungsi untuk menghitung gaji
+        function calculateSalary(jabatan, status) {
+            let gajiPokok = 0;
+            let tunjanganJabatan = 0;
+            
+            // Menentukan gaji pokok berdasarkan jabatan
+            switch(jabatan.toLowerCase()) {
+                case 'manager':
+                    gajiPokok = 15000000; // 15 jt
+                    break;
+                case 'asisten manager':
+                    gajiPokok = 10000000; // 10 jt
+                    break;
+                case 'staff':
+                    gajiPokok = 5000000; // 5 jt
+                    break;
+                default:
+                    gajiPokok = 5000000;
+            }
+            
+            // Tunjangan jabatan: 15% dari gaji pokok
+            tunjanganJabatan = gajiPokok * 0.15;
+            
+            // BPJS: 10% dari gaji pokok
+            const bpjs = gajiPokok * 0.10;
+            
+            // Tunjangan keluarga: 20% dari gaji pokok jika sudah menikah
+            let tunjanganKeluarga = 0;
+            if (status.toLowerCase() === 'menikah') {
+                tunjanganKeluarga = gajiPokok * 0.20;
+            }
+            
+            // Total gaji = gaji pokok + tunjangan jabatan + tunjangan keluarga - BPJS
+            const totalGaji = gajiPokok + tunjanganJabatan + tunjanganKeluarga - bpjs;
+            
+            return {
+                gajiPokok,
+                tunjanganJabatan,
+                bpjs,
+                tunjanganKeluarga,
+                totalGaji
+            };
+        }
+
+        // Fungsi untuk format rupiah
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(angka);
+        }
+
+        // Fungsi untuk update informasi pegawai yang dipilih
+        function updateSelectedEmployeeInfo(employee) {
+            const salary = calculateSalary(employee.jabatan, employee.status);
+            
+            document.getElementById('selectedNama').textContent = employee.nama;
+            document.getElementById('selectedUmur').textContent = employee.umur + ' tahun';
+            document.getElementById('selectedJabatan').textContent = employee.jabatan;
+            document.getElementById('selectedStatus').textContent = employee.status;
+            document.getElementById('selectedTotalGaji').textContent = formatRupiah(salary.totalGaji);
+        }
+
+        // Fungsi untuk mengisi tabel
+        function populateTable() {
+            const tbody = document.getElementById('employeeTableBody');
+            tbody.innerHTML = ''; // Clear existing data
+            
+            employeeData.forEach(employee => {
+                const salary = calculateSalary(employee.jabatan, employee.status);
+                
+                const row = document.createElement('tr');
+                row.className = 'employee-row';
+                row.dataset.employeeId = employee.id;
+                
+                // Tambahkan event listener untuk klik baris
+                row.addEventListener('click', function() {
+                    // Hapus highlight dari baris sebelumnya
+                    document.querySelectorAll('.employee-row').forEach(r => {
+                        r.classList.remove('selected');
+                    });
+                    
+                    // Tambahkan highlight ke baris yang diklik
+                    this.classList.add('selected');
+                    
+                    // Update informasi pegawai
+                    selectedEmployeeId = employee.id;
+                    updateSelectedEmployeeInfo(employee);
+                });
+                
+                row.innerHTML = `
+                    <td><strong>${employee.nama}</strong></td>
+                    <td>${employee.umur} tahun</td>
+                    <td><span class="position-manager">${employee.jabatan}</span></td>
+                    <td><span class="status-married">${employee.status}</span></td>
+                    <td>${formatRupiah(salary.gajiPokok)}</td>
+                    <td>${formatRupiah(salary.tunjanganJabatan)}</td>
+                    <td>${formatRupiah(salary.bpjs)}</td>
+                    <td>${formatRupiah(salary.tunjanganKeluarga)}</td>
+                    <td class="salary">${formatRupiah(salary.totalGaji)}</td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        // Fungsi untuk menambah pegawai baru
+        function addEmployee(employeeData) {
+            const newId = Math.max(...employeeData.map(emp => emp.id)) + 1;
+            const newEmployee = {
+                id: newId,
+                ...employeeData
+            };
+            
+            return newEmployee;
+        }
+
+        // Event listener untuk form tambah pegawai
+        document.addEventListener('DOMContentLoaded', function() {
+            populateTable();
+            
+            // Auto-select first employee
+            if (employeeData.length > 0) {
+                updateSelectedEmployeeInfo(employeeData[0]);
+                document.querySelector('.employee-row').classList.add('selected');
+                selectedEmployeeId = employeeData[0].id;
+            }
+            
+            // Form submission
+            const form = document.getElementById('addEmployeeForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this);
+                const newEmployeeData = {
+                    nama: formData.get('nama'),
+                    umur: parseInt(formData.get('umur')),
+                    jabatan: formData.get('jabatan'),
+                    status: formData.get('status')
+                };
+                
+                // Validasi data
+                if (!newEmployeeData.nama || !newEmployeeData.umur || !newEmployeeData.jabatan || !newEmployeeData.status) {
+                    alert('Semua field harus diisi!');
+                    return;
+                }
+                
+                // Tambahkan ke array
+                const newEmployee = addEmployee(newEmployeeData);
+                employeeData.push(newEmployee);
+                
+                // Refresh tabel
+                populateTable();
+                
+                // Reset form
+                this.reset();
+                
+                // Show success message
+                alert(`Pegawai ${newEmployeeData.nama} berhasil ditambahkan!`);
+                
+                // Auto-select the new employee
+                setTimeout(() => {
+                    const newRow = document.querySelector(`[data-employee-id="${newEmployee.id}"]`);
+                    if (newRow) {
+                        newRow.click();
+                    }
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
